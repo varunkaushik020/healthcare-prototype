@@ -1,0 +1,341 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  overflow: visible;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 100%);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  border-bottom: 1px solid rgba(0, 45, 86, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.88) inset,
+    0 12px 40px rgba(0, 45, 86, 0.06);
+}
+
+.goldLine {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(197, 160, 89, 0.2) 15%,
+      rgba(197, 160, 89, 0.65) 50%,
+      rgba(197, 160, 89, 0.2) 85%,
+      transparent 100%);
+  opacity: 0.95;
+}
+
+.bar {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  min-height: var(--header-h);
+  padding: var(--space-2) var(--space-4);
+}
+
+.brand {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  text-decoration: none;
+  color: inherit;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-md);
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.brand:focus-visible {
+  outline-offset: 2px;
+}
+
+.logoFull {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 1px 2px rgba(0, 45, 86, 0.06));
+}
+
+.navDesktop {
+  display: none;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  justify-self: stretch;
+  padding: 0;
+  container-type: inline-size;
+  container-name: nav;
+}
+
+.navScroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 2px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.navItem {
+  flex: 0 0 auto;
+  position: relative;
+  padding: 0 0.15rem;
+}
+
+.navLink {
+  position: relative;
+  z-index: 0;
+  display: block;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  text-decoration: none;
+  transform: translateY(0);
+  transform-origin: center;
+  transition:
+    transform 0.28s var(--ease-out),
+    color 0.22s var(--ease-out),
+    background 0.22s var(--ease-out),
+    box-shadow 0.28s var(--ease-out);
+}
+
+.navLink:hover {
+  z-index: 2;
+  color: var(--color-primary-900);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(0, 153, 204, 0.28),
+    0 10px 28px rgba(0, 45, 86, 0.12),
+    0 4px 14px rgba(0, 153, 204, 0.14);
+}
+
+.navLinkActive {
+  color: var(--color-primary-950);
+  background: linear-gradient(135deg, rgba(0, 153, 204, 0.16), rgba(255, 255, 255, 0.75));
+  box-shadow:
+    0 0 0 1px rgba(0, 153, 204, 0.22),
+    0 8px 22px rgba(0, 153, 204, 0.1);
+}
+
+.navLinkActive:hover {
+  transform: translateY(-2px);
+}
+
+.navLink:focus-visible {
+  z-index: 2;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px rgba(197, 160, 89, 0.9),
+    0 10px 26px rgba(0, 45, 86, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navLink,
+  .navLink:hover,
+  .navLinkActive:hover,
+  .navLink:focus-visible {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+}
+
+.ctasDesktop {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.ctaGhost {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-inline: 0.85rem;
+}
+
+.menuBtn {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  color: var(--color-primary-900);
+  flex-shrink: 0;
+}
+
+.menuBtn:hover {
+  background: rgba(0, 45, 86, 0.06);
+}
+
+.mobilePanel {
+  border-top: 1px solid rgba(0, 45, 86, 0.08);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  padding: var(--space-4);
+}
+
+.mobileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobileLink {
+  display: block;
+  padding: var(--space-3) var(--space-3);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-primary-900);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.mobileLink:hover {
+  background: rgba(0, 45, 86, 0.06);
+}
+
+.mobileLinkActive {
+  background: rgba(0, 153, 204, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 153, 204, 0.22);
+}
+
+.mobileCtas {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mobileCtaFull {
+  width: 100%;
+}
+
+/* Desktop: logo | nav | CTAs — wide gaps, left-aligned nav so overflow goes right only (never over logo) */
+@media (min-width: 1024px) {
+  .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+    row-gap: var(--space-2);
+    padding: var(--space-3) clamp(var(--space-8), 3vw);
+    align-items: center;
+  }
+
+  .brand {
+    grid-column: 1;
+    flex-shrink: 0;
+    max-width: none;
+    padding-inline-end: var(--space-2);
+  }
+
+  .logoFull {
+    height: 44px;
+    width: auto;
+    max-width: min(240px, 28vw);
+  }
+
+  .navDesktop {
+    display: flex;
+    grid-column: 2;
+    justify-content: stretch;
+    justify-self: stretch;
+    min-width: 0;
+    padding-inline: clamp(0.25rem, 1vw, 0.75rem);
+  }
+
+  .navScroll {
+    overflow: visible;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .navList {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: clamp(4px, 0.65vw, 12px);
+    padding: 10px 4px;
+    box-sizing: border-box;
+  }
+
+  .navLink {
+    padding: clamp(0.35rem, 0.4vw + 0.25rem, 0.55rem) clamp(0.45rem, 0.55vw + 0.3rem, 0.75rem);
+    font-size: clamp(0.68rem, 0.45vw + 0.58rem, 0.875rem);
+  }
+
+  .ctasDesktop {
+    display: flex;
+    grid-column: 3;
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+    flex-shrink: 0;
+    margin-inline-start: var(--space-1);
+  }
+
+  .menuBtn {
+    display: none;
+  }
+
+  .mobilePanel {
+    display: none;
+  }
+}
+
+/* Tighter nav typography when middle column is narrow — keeps one row without crossing logo */
+@container nav (max-width: 720px) {
+  .navLink {
+    font-size: clamp(0.62rem, calc(2.4cqw + 0.42rem), 0.78rem);
+    padding: 0.32rem 0.45rem;
+  }
+
+  .navList {
+    gap: 3px;
+  }
+}
+
+@container nav (max-width: 560px) {
+  .navLink {
+    font-size: 0.62rem;
+    padding: 0.28rem 0.38rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .logoFull {
+    height: 42px;
+  }
+}

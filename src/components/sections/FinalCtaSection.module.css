@@ -1,0 +1,95 @@
+.section {
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+  padding: var(--space-16) var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  position: relative;
+}
+
+.glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 70%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 153, 204, 0.22), transparent 60%),
+    radial-gradient(ellipse at 20% 40%, rgba(21, 101, 168, 0.14), transparent 55%);
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  padding: clamp(2rem, 4vw, 3rem);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(243, 246, 251, 0.92));
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-lg), var(--glow-cyan);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-line) 20%,
+    var(--color-gold-line) 80%,
+    transparent
+  );
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-small);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-cyan);
+}
+
+.title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  line-height: var(--leading-tight);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--color-primary-950);
+}
+
+.sub {
+  margin: 0 0 var(--space-8);
+  max-width: 46rem;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--space-20) var(--space-8);
+  }
+}

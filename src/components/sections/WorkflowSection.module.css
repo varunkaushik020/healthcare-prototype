@@ -1,0 +1,102 @@
+.track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.track:focus-visible {
+  outline: none;
+}
+
+.track:focus-within {
+  scroll-behavior: smooth;
+}
+
+.step {
+  flex: 0 0 min(280px, 82vw);
+  scroll-snap-align: start;
+  position: relative;
+}
+
+@media (min-width: 1280px) {
+  .step {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .track {
+    overflow: visible;
+    flex-wrap: nowrap;
+  }
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  padding: var(--space-6);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 153, 204, 0.35);
+  box-shadow: var(--shadow-lg), var(--glow-cyan);
+}
+
+.stepIndex {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-cyan);
+  margin-bottom: var(--space-2);
+}
+
+.stepTitle {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--color-primary-950);
+}
+
+.stepBody {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.chevron {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gold);
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .chevron {
+    display: block;
+  }
+}
+
+@media (max-width: 1279px) {
+  .chevron {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+}
